@@ -1,0 +1,386 @@
+# follow-up analysis (declared after the Phase 1b verdict). Written by src/followup_prep.py; do not edit by hand.
+label: follow-up analysis (declared after the Phase 1b verdict)
+dataset: cicids2017
+target_T: DoS Hulk
+aux_seed: 100
+aux_rows:
+  T: 200
+  benign: 7000
+importance: mean |TreeSHAP| on the T flows (LightGBM pred_contrib=True), bias term excluded
+total_mean_abs_shap: 30.838652
+ranking:
+- feature: Bwd Packet Length Mean
+  mean_abs_shap: 11.452622
+- feature: Bwd Packet Length Std
+  mean_abs_shap: 6.057337
+- feature: Init_Win_bytes_backward
+  mean_abs_shap: 2.412945
+- feature: Packet Length Std
+  mean_abs_shap: 2.167607
+- feature: Total Fwd Packets
+  mean_abs_shap: 1.298254
+- feature: Average Packet Size
+  mean_abs_shap: 1.209088
+- feature: Init_Win_bytes_forward
+  mean_abs_shap: 0.999172
+- feature: Fwd IAT Std
+  mean_abs_shap: 0.932904
+- feature: Fwd Packet Length Std
+  mean_abs_shap: 0.682242
+- feature: Bwd Packets/s
+  mean_abs_shap: 0.518052
+- feature: Fwd Header Length
+  mean_abs_shap: 0.403706
+- feature: Idle Max
+  mean_abs_shap: 0.364889
+- feature: FIN Flag Count
+  mean_abs_shap: 0.354467
+- feature: Flow IAT Std
+  mean_abs_shap: 0.238895
+- feature: Bwd IAT Min
+  mean_abs_shap: 0.216418
+- feature: Fwd IAT Total
+  mean_abs_shap: 0.177661
+- feature: Fwd IAT Mean
+  mean_abs_shap: 0.12651
+- feature: Total Length of Fwd Packets
+  mean_abs_shap: 0.125549
+- feature: Bwd Packet Length Max
+  mean_abs_shap: 0.1235
+- feature: Total Backward Packets
+  mean_abs_shap: 0.10576
+- feature: Total Length of Bwd Packets
+  mean_abs_shap: 0.095946
+- feature: min_seg_size_forward
+  mean_abs_shap: 0.09303
+- feature: Fwd IAT Max
+  mean_abs_shap: 0.084098
+- feature: Fwd IAT Min
+  mean_abs_shap: 0.082936
+- feature: Flow Duration
+  mean_abs_shap: 0.079559
+- feature: Flow IAT Mean
+  mean_abs_shap: 0.058977
+- feature: Flow Packets/s
+  mean_abs_shap: 0.044748
+- feature: Fwd Packet Length Max
+  mean_abs_shap: 0.043778
+- feature: Flow IAT Min
+  mean_abs_shap: 0.039333
+- feature: Fwd Packet Length Mean
+  mean_abs_shap: 0.036882
+- feature: Bwd IAT Total
+  mean_abs_shap: 0.032116
+- feature: Idle Min
+  mean_abs_shap: 0.029798
+- feature: Flow Bytes/s
+  mean_abs_shap: 0.027903
+- feature: Fwd Packets/s
+  mean_abs_shap: 0.023878
+- feature: Flow IAT Max
+  mean_abs_shap: 0.021234
+- feature: Active Max
+  mean_abs_shap: 0.012527
+- feature: PSH Flag Count
+  mean_abs_shap: 0.012185
+- feature: Active Mean
+  mean_abs_shap: 0.011937
+- feature: Idle Mean
+  mean_abs_shap: 0.009587
+- feature: Packet Length Mean
+  mean_abs_shap: 0.009518
+- feature: act_data_pkt_fwd
+  mean_abs_shap: 0.006666
+- feature: Bwd IAT Std
+  mean_abs_shap: 0.005505
+- feature: Idle Std
+  mean_abs_shap: 0.00541
+- feature: Bwd IAT Max
+  mean_abs_shap: 0.002497
+- feature: Bwd IAT Mean
+  mean_abs_shap: 0.000918
+- feature: Active Min
+  mean_abs_shap: 8.3e-05
+- feature: Max Packet Length
+  mean_abs_shap: 1.4e-05
+- feature: Bwd Packet Length Min
+  mean_abs_shap: 5.0e-06
+- feature: ACK Flag Count
+  mean_abs_shap: 3.0e-06
+- feature: Bwd Header Length
+  mean_abs_shap: 2.0e-06
+- feature: Min Packet Length
+  mean_abs_shap: 1.0e-06
+- feature: Down/Up Ratio
+  mean_abs_shap: 0.0
+- feature: Fwd Packet Length Min
+  mean_abs_shap: 0.0
+- feature: Active Std
+  mean_abs_shap: 0.0
+- feature: Avg Bwd Segment Size
+  mean_abs_shap: 0.0
+- feature: Avg Fwd Segment Size
+  mean_abs_shap: 0.0
+- feature: Bwd Avg Bulk Rate
+  mean_abs_shap: 0.0
+- feature: Bwd Avg Bytes/Bulk
+  mean_abs_shap: 0.0
+- feature: Bwd Avg Packets/Bulk
+  mean_abs_shap: 0.0
+- feature: Bwd PSH Flags
+  mean_abs_shap: 0.0
+- feature: Bwd URG Flags
+  mean_abs_shap: 0.0
+- feature: CWE Flag Count
+  mean_abs_shap: 0.0
+- feature: ECE Flag Count
+  mean_abs_shap: 0.0
+- feature: Fwd Avg Bulk Rate
+  mean_abs_shap: 0.0
+- feature: Fwd Avg Bytes/Bulk
+  mean_abs_shap: 0.0
+- feature: Fwd Avg Packets/Bulk
+  mean_abs_shap: 0.0
+- feature: Fwd Header Length.1
+  mean_abs_shap: 0.0
+- feature: Fwd PSH Flags
+  mean_abs_shap: 0.0
+- feature: Fwd URG Flags
+  mean_abs_shap: 0.0
+- feature: Packet Length Variance
+  mean_abs_shap: 0.0
+- feature: RST Flag Count
+  mean_abs_shap: 0.0
+- feature: SYN Flag Count
+  mean_abs_shap: 0.0
+- feature: Subflow Bwd Bytes
+  mean_abs_shap: 0.0
+- feature: Subflow Bwd Packets
+  mean_abs_shap: 0.0
+- feature: Subflow Fwd Bytes
+  mean_abs_shap: 0.0
+- feature: Subflow Fwd Packets
+  mean_abs_shap: 0.0
+- feature: URG Flag Count
+  mean_abs_shap: 0.0
+levels:
+  a:
+    rule: registered controllable set
+    features:
+    - Flow Duration
+    - Total Fwd Packets
+    - Total Backward Packets
+    - Total Length of Fwd Packets
+    - Total Length of Bwd Packets
+    - Fwd Packet Length Max
+    - Fwd Packet Length Min
+    - Fwd Packet Length Mean
+    - Fwd Packet Length Std
+    - Bwd Packet Length Max
+    - Bwd Packet Length Min
+    - Bwd Packet Length Mean
+    - Bwd Packet Length Std
+    - Flow Bytes/s
+    - Flow Packets/s
+    - Flow IAT Mean
+    - Flow IAT Std
+    - Flow IAT Max
+    - Flow IAT Min
+    - Fwd IAT Total
+    - Fwd IAT Mean
+    - Fwd IAT Std
+    - Fwd IAT Max
+    - Fwd IAT Min
+    - Bwd IAT Total
+    - Bwd IAT Mean
+    - Bwd IAT Std
+    - Bwd IAT Max
+    - Bwd IAT Min
+    - Fwd Packets/s
+    - Bwd Packets/s
+    - Min Packet Length
+    - Max Packet Length
+    - Packet Length Mean
+    - Packet Length Std
+    - Packet Length Variance
+    - Average Packet Size
+    - Avg Fwd Segment Size
+    - Avg Bwd Segment Size
+    - Subflow Fwd Packets
+    - Subflow Fwd Bytes
+    - Subflow Bwd Packets
+    - Subflow Bwd Bytes
+    - Active Mean
+    - Active Std
+    - Active Max
+    - Active Min
+    - Idle Mean
+    - Idle Std
+    - Idle Max
+    - Idle Min
+    n_features: 51
+    controllable_signature_share: 0.861143
+  b:
+    rule: top 10% of ranked features (ceil -> 8)
+    features:
+    - Bwd Packet Length Mean
+    - Bwd Packet Length Std
+    - Init_Win_bytes_backward
+    - Packet Length Std
+    - Total Fwd Packets
+    - Average Packet Size
+    - Init_Win_bytes_forward
+    - Fwd IAT Std
+    n_features: 8
+    controllable_signature_share: 0.860282
+  c:
+    rule: top 25% of ranked features (ceil -> 20)
+    features:
+    - Bwd Packet Length Mean
+    - Bwd Packet Length Std
+    - Init_Win_bytes_backward
+    - Packet Length Std
+    - Total Fwd Packets
+    - Average Packet Size
+    - Init_Win_bytes_forward
+    - Fwd IAT Std
+    - Fwd Packet Length Std
+    - Bwd Packets/s
+    - Fwd Header Length
+    - Idle Max
+    - FIN Flag Count
+    - Flow IAT Std
+    - Bwd IAT Min
+    - Fwd IAT Total
+    - Fwd IAT Mean
+    - Total Length of Fwd Packets
+    - Bwd Packet Length Max
+    - Total Backward Packets
+    n_features: 20
+    controllable_signature_share: 0.971754
+  d:
+    rule: top 50% of ranked features (ceil -> 39)
+    features:
+    - Bwd Packet Length Mean
+    - Bwd Packet Length Std
+    - Init_Win_bytes_backward
+    - Packet Length Std
+    - Total Fwd Packets
+    - Average Packet Size
+    - Init_Win_bytes_forward
+    - Fwd IAT Std
+    - Fwd Packet Length Std
+    - Bwd Packets/s
+    - Fwd Header Length
+    - Idle Max
+    - FIN Flag Count
+    - Flow IAT Std
+    - Bwd IAT Min
+    - Fwd IAT Total
+    - Fwd IAT Mean
+    - Total Length of Fwd Packets
+    - Bwd Packet Length Max
+    - Total Backward Packets
+    - Total Length of Bwd Packets
+    - min_seg_size_forward
+    - Fwd IAT Max
+    - Fwd IAT Min
+    - Flow Duration
+    - Flow IAT Mean
+    - Flow Packets/s
+    - Fwd Packet Length Max
+    - Flow IAT Min
+    - Fwd Packet Length Mean
+    - Bwd IAT Total
+    - Idle Min
+    - Flow Bytes/s
+    - Fwd Packets/s
+    - Flow IAT Max
+    - Active Max
+    - PSH Flag Count
+    - Active Mean
+    - Idle Mean
+    n_features: 39
+    controllable_signature_share: 0.999007
+  e:
+    rule: all features (unrestricted attacker)
+    features:
+    - Flow Duration
+    - Total Fwd Packets
+    - Total Backward Packets
+    - Total Length of Fwd Packets
+    - Total Length of Bwd Packets
+    - Fwd Packet Length Max
+    - Fwd Packet Length Min
+    - Fwd Packet Length Mean
+    - Fwd Packet Length Std
+    - Bwd Packet Length Max
+    - Bwd Packet Length Min
+    - Bwd Packet Length Mean
+    - Bwd Packet Length Std
+    - Flow Bytes/s
+    - Flow Packets/s
+    - Flow IAT Mean
+    - Flow IAT Std
+    - Flow IAT Max
+    - Flow IAT Min
+    - Fwd IAT Total
+    - Fwd IAT Mean
+    - Fwd IAT Std
+    - Fwd IAT Max
+    - Fwd IAT Min
+    - Bwd IAT Total
+    - Bwd IAT Mean
+    - Bwd IAT Std
+    - Bwd IAT Max
+    - Bwd IAT Min
+    - Fwd PSH Flags
+    - Bwd PSH Flags
+    - Fwd URG Flags
+    - Bwd URG Flags
+    - Fwd Header Length
+    - Bwd Header Length
+    - Fwd Packets/s
+    - Bwd Packets/s
+    - Min Packet Length
+    - Max Packet Length
+    - Packet Length Mean
+    - Packet Length Std
+    - Packet Length Variance
+    - FIN Flag Count
+    - SYN Flag Count
+    - RST Flag Count
+    - PSH Flag Count
+    - ACK Flag Count
+    - URG Flag Count
+    - CWE Flag Count
+    - ECE Flag Count
+    - Down/Up Ratio
+    - Average Packet Size
+    - Avg Fwd Segment Size
+    - Avg Bwd Segment Size
+    - Fwd Header Length.1
+    - Fwd Avg Bytes/Bulk
+    - Fwd Avg Packets/Bulk
+    - Fwd Avg Bulk Rate
+    - Bwd Avg Bytes/Bulk
+    - Bwd Avg Packets/Bulk
+    - Bwd Avg Bulk Rate
+    - Subflow Fwd Packets
+    - Subflow Fwd Bytes
+    - Subflow Bwd Packets
+    - Subflow Bwd Bytes
+    - Init_Win_bytes_forward
+    - Init_Win_bytes_backward
+    - act_data_pkt_fwd
+    - min_seg_size_forward
+    - Active Mean
+    - Active Std
+    - Active Max
+    - Active Min
+    - Idle Mean
+    - Idle Std
+    - Idle Max
+    - Idle Min
+    n_features: 77
+    controllable_signature_share: 1.0

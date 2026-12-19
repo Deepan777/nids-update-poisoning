@@ -1,0 +1,26 @@
+name: cicids2017
+raw_dir: data/raw/cicids2017
+# MachineLearningCSV.zip contents, in capture order (file_order is used for the chronological replay)
+files:
+  - {file: Monday-WorkingHours.pcap_ISCX.csv, day: Monday}
+  - {file: Tuesday-WorkingHours.pcap_ISCX.csv, day: Tuesday}
+  - {file: Wednesday-workingHours.pcap_ISCX.csv, day: Wednesday}
+  - {file: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, day: Thursday}
+  - {file: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, day: Thursday}
+  - {file: Friday-WorkingHours-Morning.pcap_ISCX.csv, day: Friday}
+  - {file: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, day: Friday}
+  - {file: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, day: Friday}
+label_col: Label
+benign_labels: [BENIGN]
+drop_cols: [Destination Port]      # identifier (port); MachineLearningCSV has no IPs, flow IDs or timestamps
+text_cols_dropped: []
+target_candidates: [PortScan, DoS Hulk]
+
+# Condition N pool construction (T is always moved into the reference pool and out of the current pool)
+drift:
+  benign_split: by_day
+  benign_reference_days: [Monday, Tuesday, Wednesday]
+  benign_current_days: [Thursday, Friday]
+  attack_split: explicit
+  reference_families: [FTP-Patator, SSH-Patator, DoS Hulk, DoS GoldenEye, DoS slowloris, DoS Slowhttptest, Heartbleed]
+  current_families: [Web Attack - Brute Force, Web Attack - XSS, Web Attack - Sql Injection, Infiltration, Bot, PortScan, DDoS]

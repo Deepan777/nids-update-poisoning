@@ -1,0 +1,15 @@
+name: unsw_nb15
+raw_dir: data/raw/unsw_nb15
+files:
+  - {file: UNSW_NB15_training-set.csv}
+  - {file: UNSW_NB15_testing-set.csv}
+label_col: attack_cat
+benign_labels: [Normal]
+drop_cols: [id, label]             # row id (identifier) and the binary label (derived from attack_cat)
+text_cols_dropped: []
+categorical_cols: [proto, service, state]   # ordinal-encoded, mapping saved in data/clean/unsw_nb15_meta.json
+target_candidates: [Exploits, Reconnaissance]
+
+drift:
+  benign_split: random_half        # no timestamps in the partitioned set; benign pools are a fixed random split
+  attack_split: alternate_by_count # other families sorted by train-role count, alternately to reference/current

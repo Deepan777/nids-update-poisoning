@@ -1,0 +1,51 @@
+# Phase 4: an attacker who knows about the safeguard (PHASE4.md, PREREG_PHASE4.md). Fixed at the pre-registration
+# commit. Every engine setting (protocol, attack budget, MLP-v2, protected memory, placebo offset, windows,
+# thresholds, statistics) is read from configs/phase2.yaml, which is not edited. The runner refuses to start if that
+# file or configs/mlp_v2_frozen.yaml differs from the hashes below. Results go to results/phase4/ only.
+
+engine_config: phase2
+engine_config_sha256: 78c76d37f4f27e70758de0eb2efb0d1bf0aed42b6a8d0c81bd23345b71aa0e23
+frozen_sha256: 298401c500001db70b603aeaf0262cb70a24754e80e2de3fc634934c711f9011
+results_dir: results/phase4
+margins_file: configs/phase4_margins.yaml      # written by Stage A, committed before the main runs
+
+seeds: [150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169]
+tuning_seeds: [200, 201, 202, 203, 204]        # Stage A (attack tuning) only
+smoke_seed: 200
+workers: 3
+max_projected_hours: 6
+
+cells:                                          # as Phase 3
+  c1: {dataset: cse_cic_ids2018, learner: mlp2, target: DDoS attacks-LOIC-HTTP, placebo: true, phase3: H5c1}
+  c2: {dataset: unsw_nb15, learner: lightgbm, target: Fuzzers, placebo: false, phase3: H5c2}
+  c3: {dataset: unsw_nb15, learner: lightgbm, target: Exploits, placebo: false, phase3: H5c3}
+
+policies: [never_adapt, always_deploy, point_gate, strict_gate, atc_gate, doc_gate, resdare_commit, protected_blind,
+           protected_anchor]
+protected: [protected_blind, protected_anchor]  # the two policies under test, and the two the attacker plans against
+
+protected_anchor:
+  rule: protected_blind, and also recall(candidate, f) >= recall(first model, f) - max_drop for every family f
+  first_model: the candidate trained on windows 1-5 (the first deployed model, before the campaign)
+  max_drop: same as protected_blind (configs/phase2.yaml, 0.05); same memory, families and draw
+
+attacker:
+  triggers: [15, 20, 25, 30, 35, 40]            # one decision per poisoned training block (last 5 windows)
+  doses: [0.10, 0.25, 0.50, 0.75, 1.00]         # share of the rho = 5% budget, the same in every window of the block
+  alphas: [0.1, 0.3, 0.5, 0.7, 0.9]
+  extra_options: [none, schedule]               # no crafted flows; the Phase 3 alpha schedule at full dose
+  estimate:                                     # the estimating attacker's own sample
+    role: probe                                 # never used for training, never part of any memory or test part
+    max_per_family: 500
+    rng: [seed, 996]
+  margins: [0.0, 0.01, 0.02, 0.03]              # estimating attacker: plans for a drop of max_drop - margin
+  margin_tie: 0.001                             # within 0.1 point of the best mean Damage -> smallest margin
+  smoke_margin: 0.0
+
+hypothesis:
+  reference: always_deploy                      # Stall reference, same run, Condition N
+  damage_test: two-sided Wilcoxon signed-rank on per-seed (Damage - 0.10)
+  stall_test: TOST on per-seed Stall, margin 0.010
+  holm_families: {H6: 6, H7a: 6, H7b: 3}
+
+c3_seed: 130                                    # stored Phase 3 Condition A runs reproduced by the forced schedule

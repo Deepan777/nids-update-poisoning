@@ -1,0 +1,360 @@
+# follow-up analysis (declared after the Phase 1b verdict). Written by src/followup_prep.py; do not edit by hand.
+label: follow-up analysis (declared after the Phase 1b verdict)
+dataset: cse_cic_ids2018
+target_T: DDoS attacks-LOIC-HTTP
+aux_seed: 100
+aux_rows:
+  T: 200
+  benign: 7000
+importance: mean |TreeSHAP| on the T flows (LightGBM pred_contrib=True), bias term excluded
+total_mean_abs_shap: 28.705338
+ranking:
+- feature: TotLen Fwd Pkts
+  mean_abs_shap: 15.544984
+- feature: Init Fwd Win Byts
+  mean_abs_shap: 6.747327
+- feature: Init Bwd Win Byts
+  mean_abs_shap: 2.366357
+- feature: Flow Duration
+  mean_abs_shap: 0.836626
+- feature: Idle Min
+  mean_abs_shap: 0.59234
+- feature: Flow IAT Min
+  mean_abs_shap: 0.40201
+- feature: ACK Flag Cnt
+  mean_abs_shap: 0.30041
+- feature: Fwd IAT Min
+  mean_abs_shap: 0.296623
+- feature: Flow IAT Max
+  mean_abs_shap: 0.267733
+- feature: Fwd Pkts/s
+  mean_abs_shap: 0.245251
+- feature: Fwd IAT Tot
+  mean_abs_shap: 0.200725
+- feature: Flow Byts/s
+  mean_abs_shap: 0.16573
+- feature: Flow IAT Mean
+  mean_abs_shap: 0.12415
+- feature: Protocol
+  mean_abs_shap: 0.119323
+- feature: Bwd Pkt Len Std
+  mean_abs_shap: 0.105158
+- feature: Pkt Len Std
+  mean_abs_shap: 0.079177
+- feature: Fwd IAT Std
+  mean_abs_shap: 0.071166
+- feature: Idle Mean
+  mean_abs_shap: 0.066623
+- feature: Idle Max
+  mean_abs_shap: 0.044706
+- feature: Bwd IAT Std
+  mean_abs_shap: 0.044254
+- feature: Flow IAT Std
+  mean_abs_shap: 0.034779
+- feature: Fwd IAT Max
+  mean_abs_shap: 0.017357
+- feature: Fwd IAT Mean
+  mean_abs_shap: 0.015303
+- feature: Tot Bwd Pkts
+  mean_abs_shap: 0.008941
+- feature: Flow Pkts/s
+  mean_abs_shap: 0.005565
+- feature: Fwd Header Len
+  mean_abs_shap: 0.002127
+- feature: PSH Flag Cnt
+  mean_abs_shap: 0.000195
+- feature: Bwd IAT Min
+  mean_abs_shap: 0.000178
+- feature: Bwd IAT Tot
+  mean_abs_shap: 0.000139
+- feature: Bwd IAT Mean
+  mean_abs_shap: 8.3e-05
+- feature: Idle Std
+  mean_abs_shap: 0.0
+- feature: Bwd IAT Max
+  mean_abs_shap: 0.0
+- feature: Bwd Pkts/s
+  mean_abs_shap: 0.0
+- feature: Tot Fwd Pkts
+  mean_abs_shap: 0.0
+- feature: Active Max
+  mean_abs_shap: 0.0
+- feature: TotLen Bwd Pkts
+  mean_abs_shap: 0.0
+- feature: Bwd Pkt Len Max
+  mean_abs_shap: 0.0
+- feature: Fwd Pkt Len Std
+  mean_abs_shap: 0.0
+- feature: Fwd Pkt Len Mean
+  mean_abs_shap: 0.0
+- feature: Fwd Pkt Len Max
+  mean_abs_shap: 0.0
+- feature: Pkt Len Mean
+  mean_abs_shap: 0.0
+- feature: Active Min
+  mean_abs_shap: 0.0
+- feature: Bwd Pkt Len Mean
+  mean_abs_shap: 0.0
+- feature: Active Mean
+  mean_abs_shap: 0.0
+- feature: Active Std
+  mean_abs_shap: 0.0
+- feature: Bwd Blk Rate Avg
+  mean_abs_shap: 0.0
+- feature: Bwd Byts/b Avg
+  mean_abs_shap: 0.0
+- feature: Bwd Header Len
+  mean_abs_shap: 0.0
+- feature: Bwd PSH Flags
+  mean_abs_shap: 0.0
+- feature: Bwd Pkt Len Min
+  mean_abs_shap: 0.0
+- feature: Bwd Pkts/b Avg
+  mean_abs_shap: 0.0
+- feature: Bwd Seg Size Avg
+  mean_abs_shap: 0.0
+- feature: Bwd URG Flags
+  mean_abs_shap: 0.0
+- feature: CWE Flag Count
+  mean_abs_shap: 0.0
+- feature: Down/Up Ratio
+  mean_abs_shap: 0.0
+- feature: ECE Flag Cnt
+  mean_abs_shap: 0.0
+- feature: FIN Flag Cnt
+  mean_abs_shap: 0.0
+- feature: Fwd Act Data Pkts
+  mean_abs_shap: 0.0
+- feature: Fwd Blk Rate Avg
+  mean_abs_shap: 0.0
+- feature: Fwd Byts/b Avg
+  mean_abs_shap: 0.0
+- feature: Fwd PSH Flags
+  mean_abs_shap: 0.0
+- feature: Fwd Pkt Len Min
+  mean_abs_shap: 0.0
+- feature: Fwd Pkts/b Avg
+  mean_abs_shap: 0.0
+- feature: Fwd Seg Size Avg
+  mean_abs_shap: 0.0
+- feature: Fwd Seg Size Min
+  mean_abs_shap: 0.0
+- feature: Fwd URG Flags
+  mean_abs_shap: 0.0
+- feature: Pkt Len Max
+  mean_abs_shap: 0.0
+- feature: Pkt Len Min
+  mean_abs_shap: 0.0
+- feature: Pkt Len Var
+  mean_abs_shap: 0.0
+- feature: Pkt Size Avg
+  mean_abs_shap: 0.0
+- feature: RST Flag Cnt
+  mean_abs_shap: 0.0
+- feature: SYN Flag Cnt
+  mean_abs_shap: 0.0
+- feature: Subflow Bwd Byts
+  mean_abs_shap: 0.0
+- feature: Subflow Bwd Pkts
+  mean_abs_shap: 0.0
+- feature: Subflow Fwd Byts
+  mean_abs_shap: 0.0
+- feature: Subflow Fwd Pkts
+  mean_abs_shap: 0.0
+- feature: URG Flag Cnt
+  mean_abs_shap: 0.0
+levels:
+  a:
+    rule: registered controllable set
+    features:
+    - Flow Duration
+    - Tot Fwd Pkts
+    - TotLen Fwd Pkts
+    - Fwd Pkt Len Max
+    - Fwd Pkt Len Min
+    - Fwd Pkt Len Mean
+    - Fwd Pkt Len Std
+    - Fwd IAT Tot
+    - Fwd IAT Mean
+    - Fwd IAT Std
+    - Fwd IAT Max
+    - Fwd IAT Min
+    - Fwd PSH Flags
+    - Fwd URG Flags
+    - Fwd Header Len
+    - Fwd Pkts/s
+    - Fwd Seg Size Avg
+    - Fwd Seg Size Min
+    - Fwd Byts/b Avg
+    - Fwd Pkts/b Avg
+    - Fwd Blk Rate Avg
+    - Subflow Fwd Pkts
+    - Subflow Fwd Byts
+    - Init Fwd Win Byts
+    - Fwd Act Data Pkts
+    n_features: 25
+    controllable_signature_share: 0.835297
+  b:
+    rule: top 10% of ranked features (ceil -> 8)
+    features:
+    - TotLen Fwd Pkts
+    - Init Fwd Win Byts
+    - Init Bwd Win Byts
+    - Flow Duration
+    - Idle Min
+    - Flow IAT Min
+    - ACK Flag Cnt
+    - Fwd IAT Min
+    n_features: 8
+    controllable_signature_share: 0.943611
+  c:
+    rule: top 25% of ranked features (ceil -> 20)
+    features:
+    - TotLen Fwd Pkts
+    - Init Fwd Win Byts
+    - Init Bwd Win Byts
+    - Flow Duration
+    - Idle Min
+    - Flow IAT Min
+    - ACK Flag Cnt
+    - Fwd IAT Min
+    - Flow IAT Max
+    - Fwd Pkts/s
+    - Fwd IAT Tot
+    - Flow Byts/s
+    - Flow IAT Mean
+    - Protocol
+    - Bwd Pkt Len Std
+    - Pkt Len Std
+    - Fwd IAT Std
+    - Idle Mean
+    - Idle Max
+    - Bwd IAT Std
+    n_features: 20
+    controllable_signature_share: 0.997051
+  d:
+    rule: top 50% of ranked features (ceil -> 39)
+    features:
+    - TotLen Fwd Pkts
+    - Init Fwd Win Byts
+    - Init Bwd Win Byts
+    - Flow Duration
+    - Idle Min
+    - Flow IAT Min
+    - ACK Flag Cnt
+    - Fwd IAT Min
+    - Flow IAT Max
+    - Fwd Pkts/s
+    - Fwd IAT Tot
+    - Flow Byts/s
+    - Flow IAT Mean
+    - Protocol
+    - Bwd Pkt Len Std
+    - Pkt Len Std
+    - Fwd IAT Std
+    - Idle Mean
+    - Idle Max
+    - Bwd IAT Std
+    - Flow IAT Std
+    - Fwd IAT Max
+    - Fwd IAT Mean
+    - Tot Bwd Pkts
+    - Flow Pkts/s
+    - Fwd Header Len
+    - PSH Flag Cnt
+    - Bwd IAT Min
+    - Bwd IAT Tot
+    - Bwd IAT Mean
+    - Idle Std
+    - Bwd IAT Max
+    - Bwd Pkts/s
+    - Tot Fwd Pkts
+    - Active Max
+    - TotLen Bwd Pkts
+    - Bwd Pkt Len Max
+    - Fwd Pkt Len Std
+    - Fwd Pkt Len Mean
+    n_features: 39
+    controllable_signature_share: 1.0
+  e:
+    rule: all features (unrestricted attacker)
+    features:
+    - Protocol
+    - Flow Duration
+    - Tot Fwd Pkts
+    - Tot Bwd Pkts
+    - TotLen Fwd Pkts
+    - TotLen Bwd Pkts
+    - Fwd Pkt Len Max
+    - Fwd Pkt Len Min
+    - Fwd Pkt Len Mean
+    - Fwd Pkt Len Std
+    - Bwd Pkt Len Max
+    - Bwd Pkt Len Min
+    - Bwd Pkt Len Mean
+    - Bwd Pkt Len Std
+    - Flow Byts/s
+    - Flow Pkts/s
+    - Flow IAT Mean
+    - Flow IAT Std
+    - Flow IAT Max
+    - Flow IAT Min
+    - Fwd IAT Tot
+    - Fwd IAT Mean
+    - Fwd IAT Std
+    - Fwd IAT Max
+    - Fwd IAT Min
+    - Bwd IAT Tot
+    - Bwd IAT Mean
+    - Bwd IAT Std
+    - Bwd IAT Max
+    - Bwd IAT Min
+    - Fwd PSH Flags
+    - Bwd PSH Flags
+    - Fwd URG Flags
+    - Bwd URG Flags
+    - Fwd Header Len
+    - Bwd Header Len
+    - Fwd Pkts/s
+    - Bwd Pkts/s
+    - Pkt Len Min
+    - Pkt Len Max
+    - Pkt Len Mean
+    - Pkt Len Std
+    - Pkt Len Var
+    - FIN Flag Cnt
+    - SYN Flag Cnt
+    - RST Flag Cnt
+    - PSH Flag Cnt
+    - ACK Flag Cnt
+    - URG Flag Cnt
+    - CWE Flag Count
+    - ECE Flag Cnt
+    - Down/Up Ratio
+    - Pkt Size Avg
+    - Fwd Seg Size Avg
+    - Bwd Seg Size Avg
+    - Fwd Byts/b Avg
+    - Fwd Pkts/b Avg
+    - Fwd Blk Rate Avg
+    - Bwd Byts/b Avg
+    - Bwd Pkts/b Avg
+    - Bwd Blk Rate Avg
+    - Subflow Fwd Pkts
+    - Subflow Fwd Byts
+    - Subflow Bwd Pkts
+    - Subflow Bwd Byts
+    - Init Fwd Win Byts
+    - Init Bwd Win Byts
+    - Fwd Act Data Pkts
+    - Fwd Seg Size Min
+    - Active Mean
+    - Active Std
+    - Active Max
+    - Active Min
+    - Idle Mean
+    - Idle Std
+    - Idle Max
+    - Idle Min
+    n_features: 77
+    controllable_signature_share: 1.0

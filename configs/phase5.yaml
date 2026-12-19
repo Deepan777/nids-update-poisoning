@@ -1,0 +1,41 @@
+# Phase 5: a sender-only attacker on UNSW-NB15 (PREREG_PHASE5.md). Fixed at the pre-registration commit.
+# Every engine setting is read from configs/phase2.yaml, which is not edited. The runner refuses to start if that file
+# or configs/mlp_v2_frozen.yaml differs from the hashes below. Results go to results/phase5/ only.
+# The sender-side list lives here and nowhere else: a file configs/attack_features_unsw_nb15.yaml would change the
+# attacker of every earlier UNSW-NB15 study.
+
+engine_config: phase2
+engine_config_sha256: 78c76d37f4f27e70758de0eb2efb0d1bf0aed42b6a8d0c81bd23345b71aa0e23
+frozen_sha256: 298401c500001db70b603aeaf0262cb70a24754e80e2de3fc634934c711f9011
+results_dir: results/phase5
+
+seeds: [170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191,
+        192, 193, 194, 195, 196, 197, 198, 199]
+smoke_seed: 200
+c3_seed: 130                    # stored Phase 3 runs (N and A, both cells) the runner must reproduce
+workers: 3
+max_projected_hours: 4
+
+cells:                          # as Phase 3
+  c2: {dataset: unsw_nb15, learner: lightgbm, target: Fuzzers, phase3: H5c2}
+  c3: {dataset: unsw_nb15, learner: lightgbm, target: Exploits, phase3: H5c3}
+
+sender_features: [dur, spkts, sbytes, sload, sinpkt, sjit, smean, trans_depth]
+recomputed_by_rule: [rate, dload]      # may change under A-send only, as a consequence of the duration
+
+arms:                           # features: registered = load_attack_features (16); rule = PREREG_PHASE5.md 4.2
+  "N": {condition: "N"}
+  A-send: {condition: A, features: sender, rule: true}
+  A-both: {condition: A, features: registered, rule: false}
+  A-send0: {condition: A, features: sender, rule: false}
+
+rule_tolerance: 0.05            # C8: largest relative deviation allowed in an A-send flow
+report_tolerances: [0.01, 0.05] # D20
+
+hypothesis:
+  reference: always_deploy
+  H8_policies: [always_deploy, point_gate]
+  H9_policy: protected_blind
+  H10_policy: always_deploy
+  holm_families: {H8: 4, H9a: 2, H9b: 2, H10: 2}
+  bootstrap_seed: 20261218

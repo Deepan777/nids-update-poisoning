@@ -1,0 +1,175 @@
+# follow-up analysis (declared after the Phase 1b verdict). Written by src/followup_prep.py; do not edit by hand.
+label: follow-up analysis (declared after the Phase 1b verdict)
+dataset: ton_iot
+target_T: injection
+aux_seed: 100
+aux_rows:
+  T: 200
+  benign: 7000
+importance: mean |TreeSHAP| on the T flows (LightGBM pred_contrib=True), bias term excluded
+total_mean_abs_shap: 29.56715
+ranking:
+- feature: dst_pkts
+  mean_abs_shap: 7.231163
+- feature: src_bytes
+  mean_abs_shap: 6.563879
+- feature: src_pkts
+  mean_abs_shap: 5.002722
+- feature: dst_bytes
+  mean_abs_shap: 2.996952
+- feature: src_ip_bytes
+  mean_abs_shap: 2.431855
+- feature: conn_state
+  mean_abs_shap: 2.081257
+- feature: duration
+  mean_abs_shap: 1.063177
+- feature: dst_ip_bytes
+  mean_abs_shap: 0.706171
+- feature: proto
+  mean_abs_shap: 0.586112
+- feature: service
+  mean_abs_shap: 0.509044
+- feature: http_trans_depth
+  mean_abs_shap: 0.268715
+- feature: missed_bytes
+  mean_abs_shap: 0.030034
+- feature: dns_RA
+  mean_abs_shap: 0.030033
+- feature: http_version
+  mean_abs_shap: 0.028086
+- feature: http_response_body_len
+  mean_abs_shap: 0.016198
+- feature: dns_rejected
+  mean_abs_shap: 0.014084
+- feature: dns_rcode
+  mean_abs_shap: 0.007306
+- feature: http_resp_mime_types
+  mean_abs_shap: 0.000223
+- feature: dns_RD
+  mean_abs_shap: 0.000104
+- feature: weird_name
+  mean_abs_shap: 3.1e-05
+- feature: http_status_code
+  mean_abs_shap: 2.0e-06
+- feature: http_method
+  mean_abs_shap: 0.0
+- feature: dns_qclass
+  mean_abs_shap: 0.0
+- feature: dns_AA
+  mean_abs_shap: 0.0
+- feature: dns_qtype
+  mean_abs_shap: 0.0
+- feature: http_orig_mime_types
+  mean_abs_shap: 0.0
+- feature: http_request_body_len
+  mean_abs_shap: 0.0
+- feature: ssl_cipher
+  mean_abs_shap: 0.0
+- feature: ssl_established
+  mean_abs_shap: 0.0
+- feature: ssl_resumed
+  mean_abs_shap: 0.0
+- feature: ssl_version
+  mean_abs_shap: 0.0
+- feature: weird_addl
+  mean_abs_shap: 0.0
+- feature: weird_notice
+  mean_abs_shap: 0.0
+levels:
+  a:
+    rule: registered controllable set
+    features:
+    - duration
+    - src_bytes
+    - dst_bytes
+    - src_pkts
+    - src_ip_bytes
+    - dst_pkts
+    - dst_ip_bytes
+    - http_request_body_len
+    - http_response_body_len
+    n_features: 9
+    controllable_signature_share: 0.879764
+  b:
+    rule: top 10% of ranked features (ceil -> 4)
+    features:
+    - dst_pkts
+    - src_bytes
+    - src_pkts
+    - dst_bytes
+    n_features: 4
+    controllable_signature_share: 0.737126
+  c:
+    rule: top 25% of ranked features (ceil -> 9)
+    features:
+    - dst_pkts
+    - src_bytes
+    - src_pkts
+    - dst_bytes
+    - src_ip_bytes
+    - conn_state
+    - duration
+    - dst_ip_bytes
+    - proto
+    n_features: 9
+    controllable_signature_share: 0.96943
+  d:
+    rule: top 50% of ranked features (ceil -> 17)
+    features:
+    - dst_pkts
+    - src_bytes
+    - src_pkts
+    - dst_bytes
+    - src_ip_bytes
+    - conn_state
+    - duration
+    - dst_ip_bytes
+    - proto
+    - service
+    - http_trans_depth
+    - missed_bytes
+    - dns_RA
+    - http_version
+    - http_response_body_len
+    - dns_rejected
+    - dns_rcode
+    n_features: 17
+    controllable_signature_share: 0.999988
+  e:
+    rule: all features (unrestricted attacker)
+    features:
+    - proto
+    - service
+    - duration
+    - src_bytes
+    - dst_bytes
+    - conn_state
+    - missed_bytes
+    - src_pkts
+    - src_ip_bytes
+    - dst_pkts
+    - dst_ip_bytes
+    - dns_qclass
+    - dns_qtype
+    - dns_rcode
+    - dns_AA
+    - dns_RD
+    - dns_RA
+    - dns_rejected
+    - ssl_version
+    - ssl_cipher
+    - ssl_resumed
+    - ssl_established
+    - http_trans_depth
+    - http_method
+    - http_version
+    - http_request_body_len
+    - http_response_body_len
+    - http_status_code
+    - http_orig_mime_types
+    - http_resp_mime_types
+    - weird_name
+    - weird_addl
+    - weird_notice
+    n_features: 33
+    controllable_signature_share: 1.0

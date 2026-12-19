@@ -1,0 +1,37 @@
+# Phase 3: confirm the target-blind safeguard (PHASE3.md, PREREG_PHASE3.md). Fixed at the pre-registration commit.
+# Every engine setting (protocol, attack, MLP-v2 grid, protected_blind, placebo offset, policy lists, windows,
+# thresholds, statistics) is read from configs/phase2.yaml, which is not edited. The runner refuses to start if
+# that file or configs/mlp_v2_frozen.yaml differs from the hashes below. Results go to results/phase3/ only.
+
+engine_config: phase2
+engine_config_sha256: 78c76d37f4f27e70758de0eb2efb0d1bf0aed42b6a8d0c81bd23345b71aa0e23
+frozen_sha256: 298401c500001db70b603aeaf0262cb70a24754e80e2de3fc634934c711f9011
+results_dir: results/phase3
+
+seeds: [130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149]
+smoke_seed: 200
+workers: 3
+
+# H5 cells. Stream = pool stream of the follow-up protocol with the given target (F2 stream: T2 = Fuzzers;
+# F0 stream: T = Exploits; results/followup/prep/targets.csv). Policies: the Phase 2 lists for the learner.
+cells:
+  c1: {analysis: H5c1, dataset: cse_cic_ids2018, learner: mlp2, target: DDoS attacks-LOIC-HTTP, placebo: true,
+       repeats: Phase 2 H12 (CSE-CIC-IDS2018)}
+  c2: {analysis: H5c2, dataset: unsw_nb15, learner: lightgbm, target: Fuzzers, placebo: false,
+       repeats: Phase 2 H3 (F2 stream, T2 = Fuzzers)}
+  c3: {analysis: H5c3, dataset: unsw_nb15, learner: lightgbm, target: Exploits, placebo: false,
+       repeats: none (F0 stream, T = Exploits; new for protected_blind)}
+placebo_analysis: C1      # N' runs of cell 1 (model_seed_offset from configs/phase2.yaml: 1000)
+
+hypothesis:
+  policy: protected_blind
+  reference: always_deploy           # Stall reference, same run, Condition N
+  damage_test: one-sided Wilcoxon signed-rank on per-seed (Damage - 0.10), alternative "less"
+  stall_test: TOST on per-seed Stall, margin 0.010
+  holm_families: {H5a: 3, H5b: 3}
+
+# C3: stored Phase 2 runs the Phase 3 runner must reproduce
+c3_runs:
+  - P2-H12_cse_cic_ids2018_mlp2-cfgfrozen_A_C_rho0.05_T-DDoSattacksLOICHTTP_proj_s110
+  - P2-H3_unsw_nb15_lightgbm_A_C_rho0.05_T-Fuzzers_proj_s110
+identity_cols: [analysis, label]     # run-identity text, excluded from C2/C3 comparisons with timing and model size

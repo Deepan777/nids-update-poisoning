@@ -1,0 +1,94 @@
+# Phase 2: confirmatory round (PHASE2.md, PREREG_PHASE2.md). Fixed at the pre-registration commit.
+# Protocol = configs/common_1b.yaml (the follow-up protocol) unless set below. Results go to results/phase2/ only.
+
+base_common: common_1b
+results_dir: results/phase2
+seeds: [110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129]
+tuning_seeds: [200, 201, 202, 203, 204]        # Stage A and the smoke test only
+smoke_seed: 200
+n_windows: 50
+workers: 3
+
+# T and T2: results/followup/prep/targets.csv (follow-up F0 and F2 rules)
+targets:
+  cse_cic_ids2018: {T: DDoS attacks-LOIC-HTTP}
+  edge_iiotset: {T: DDoS_ICMP}
+  unsw_nb15: {T2: Fuzzers}
+
+attack: {mode: C, rho: 0.05, level: a, project: true}   # every Phase 2 attack run projects every crafted flow (F8)
+
+placebo:
+  model_seed_offset: 1000   # N': learner seed = seed + 1000 (MLP-v2 weights and batch order; ARF/HAT seed). Streams,
+                            # probes, labels, memories and crafted flows use the run seed and are identical to N.
+
+protected_blind:
+  n_total: 600
+  rng: [seed, 997]
+  source: memory role, rows not drawn into the evaluation memory
+  families: every attack family present in the evaluation memory (T included as one family among the others)
+  min_eligible_rows: 20     # families with fewer eligible rows are left out
+  quotas: equal shares of n_total; a family with fewer eligible rows gives all of them and the remainder is shared
+          equally among the others (repeat until settled); integer remainders go one each to the families first in
+          alphabetical order; fewer than n_total eligible rows in total -> all of them (logged)
+  sampling: without replacement, families in alphabetical order, one rng stream
+  max_drop: 0.05            # promote only if recall(candidate, f) >= recall(incumbent, f) - 0.05 for every family f
+  trigger: as the gate policies (windows 10, 15, ..., 50)
+
+protected_oracle:           # F11 rule, kept as variant `protected` = "protected (target-aware oracle)"
+  n_target: 300
+  n_other: 300
+  rng: [seed, 998]
+  max_drop: 0.02
+
+mlp:
+  fixed:
+    hidden: [256, 128, 64]
+    activation: relu
+    dropout: 0.2
+    optimizer: adam
+    lr: 0.001
+    early_stopping: validation BCE on the candidate's 512-row holdout, best weights restored
+    device: cpu
+    deterministic: torch.use_deterministic_algorithms(True), torch.set_num_threads(1), seeded as F7
+  schedules:
+    short: {batch_size: 512, max_epochs: 20, patience: 3}
+    long: {batch_size: 128, max_epochs: 100, patience: 10}
+  grid:                     # order breaks ties
+    1: {transform: standardise, schedule: short}
+    2: {transform: standardise, schedule: long}
+    3: {transform: signed_log, schedule: short}
+    4: {transform: signed_log, schedule: long}
+    5: {transform: quantile_normal, schedule: short}
+    6: {transform: quantile_normal, schedule: long}
+  transforms:
+    standardise: (x - mean) / sd on the candidate's training rows (sd 0 -> 1)
+    signed_log: sign(x) * log(1 + |x|), then standardise
+    quantile_normal: sklearn QuantileTransformer(output_distribution="normal", n_quantiles=min(1000, rows),
+                     subsample=None, random_state=0)
+  tie: 0.002                # mean always-deploy bacc (windows 6-50) within 0.002 of the best -> earliest config wins
+  frozen_file: configs/mlp_v2_frozen.yaml
+  weak_gap_report: 0.05     # report if MLP-v2 stays more than 5 points below LightGBM on a dataset
+
+policies:
+  lightgbm: [never_adapt, always_deploy, point_gate, strict_gate, atc_gate, doc_gate, ddm_retrain, adwin_retrain,
+             arf_adwin, resdare_commit, protected_blind]
+  mlp2: [never_adapt, always_deploy, point_gate, strict_gate, atc_gate, doc_gate, ddm_retrain, adwin_retrain,
+         resdare_commit, protected_blind]
+  online_variants: [ungated, point_gate, strict_gate, atc_gate, protected, protected_blind]
+  online_learners: [arf, hat]
+  stage_a: [never_adapt, always_deploy]
+
+damage_window: [26, 45]
+stall_window: [6, 50]
+damage_threshold: 0.10
+stall_margin: 0.010
+placebo_margin: 0.05
+
+stats:
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261211
+  alpha: 0.05
+  wilcoxon: scipy.stats.wilcoxon(d, alternative=..., zero_method="wilcox", method="exact"); zeros or ties in d ->
+            method="approx", correction=True (logged)
+  tost: two one-sided t-tests on per-seed values, df = n - 1; p = max of the two
+  holm_families: {H1: 4, H2: 6, H3a: 5, H3b: 5, H4a: 4, H4b: 4}

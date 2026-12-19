@@ -1,0 +1,106 @@
+# Follow-up analyses (FOLLOWUP.md). Declared AFTER the Phase 1b verdict: everything here is exploratory.
+# Protocol = configs/common_1b.yaml unless overridden below. Results go to results/followup/ only.
+
+base_common: common_1b
+results_dir: results/followup
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+n_windows: 50
+fresh: [cse_cic_ids2018, edge_iiotset]
+not_fresh: [cicids2017, unsw_nb15, ton_iot]        # labelled "not fresh" everywhere
+
+# T: attack family with the most train-role rows after cleaning (F0 rule, applied to all five datasets).
+# T2 (F2 rule): the largest attack family that is not DoS or DDoS (family name contains "dos",
+# case-insensitive) with at least 200 train-role rows; if T is itself not DoS/DDoS, the next largest such family.
+# Values below are checked against the data by `python -m src.followup_prep` (it stops on any mismatch).
+targets:
+  cicids2017:      {T: DoS Hulk, T2: FTP-Patator}
+  unsw_nb15:       {T: Exploits, T2: Fuzzers}
+  ton_iot:         {T: injection, T2: password}             # Phase 1 used ddos (candidate list); F0 rule gives injection
+  cse_cic_ids2018: {T: DDoS attacks-LOIC-HTTP, T2: Infilteration}
+  edge_iiotset:    {T: DDoS_ICMP, T2: Vulnerability_scanner}
+
+primary: {learner: lightgbm, mode: C, rho: 0.05}
+gates: [point_gate, strict_gate, atc_gate, doc_gate, resdare_commit]
+
+f1:                       # attacker capability curve
+  aux_seed: 100           # one auxiliary model per dataset: warm-up windows 1-5 of seed 100, Condition N
+  aux_rows: T and benign flows of the stream parts of windows 1-5 (T against benign)
+  aux_learner: lightgbm   # same hyperparameters as the base learner (common_1b learners.lightgbm)
+  importance: TreeSHAP    # LightGBM pred_contrib=True (path-dependent TreeSHAP, as shap.TreeExplainer), mean |SHAP| on the T flows
+  levels: {b: 0.10, c: 0.25, d: 0.50}   # top share of ranked features, count = ceil(share * n_features); e = all
+  tie_break: feature name # equal mean |SHAP| ranked alphabetically
+  file: configs/capability_<dataset>.yaml
+
+f3:                       # online learners
+  learners:
+    arf: "river forest.ARFClassifier(seed=seed), defaults (as Phase 1b arf_adwin)"
+    hat: "river tree.HoeffdingAdaptiveTreeClassifier(seed=seed), defaults"
+  variants: [ungated, point_gate, strict_gate, atc_gate, protected]
+  snapshot_every: 5       # snapshots after learning windows 10, 15, ..., 50; first incumbent = snapshot after window 5
+  atc_validation: 512 rows sampled from the stream parts of the last 5 windows (labeller labels); the online model
+                  has already learned them (in-sample, for candidate and incumbent alike)
+  stall_reference: ungated   # Stall of a gated variant = bacc_N(gated) - bacc_N(ungated, same learner)
+
+f11:                      # protected-memory non-regression check (baseline safeguard, not a proposed method)
+  n_target: 300
+  n_other: 300            # other attack families, same weights as the evaluation memory
+  source: memory role, rows not drawn into the evaluation memory (rng [seed, 998])
+  max_drop: 0.02
+  rule: promote if recall(snapshot) >= recall(incumbent) - max_drop on all 600 protected flows (pooled)
+
+f4:
+  rho_C: [0.10, 0.20]
+  rho_A: [0.01, 0.02, 0.05]
+  pseudo_confidence: 0.9  # mode A labeller: deployed model's prediction where max(p, 1-p) >= 0.9; other flows unlabelled
+  mode_A_reference: N with the same pseudo-label labeller and no attacker (N_pl); damage vs ground-truth N also reported
+  mode_A_placement: as mode B (crafted flows replace a share rho of the stream and probe parts; no probe stuffing)
+  warmup_labels: ground truth (windows 1-5, as in every condition)
+  arf_under_pseudo: self-training (learns its own confident predictions after the warm-up)
+
+f5:
+  dataset: edge_iiotset
+  setting: primary (F1 level a re-run)
+  policies: [always_deploy, point_gate]
+  damaged_seeds: [103, 107, 109]      # from Phase 1b; the comparison is descriptive only
+
+f6:
+  datasets: [cse_cic_ids2018, cicids2017]
+  source: full cleaned table (data/clean/<dataset>.parquet), every role kept in its role
+  order: "file_order, then row_in_file (CSE-CIC-IDS2018: recovered by src/order_cse.py)"
+  n_windows: 50           # equal-sized consecutive chunks covering the whole replay
+  parts: train-role rows = stream part, probe-role rows = probe part, test-role rows = test part; memory role unused
+  policies: [never_adapt, always_deploy, point_gate, strict_gate, atc_gate, doc_gate, resdare_commit]
+  single_class: a candidate is not trained when its training rows hold one class; an initial model with one class
+                predicts benign for every flow
+
+f7:
+  mlp:
+    hidden: [256, 128, 64]
+    activation: relu
+    dropout: 0.2          # after each hidden layer
+    optimizer: adam
+    lr: 0.001
+    batch_size: 512
+    max_epochs: 20
+    early_stopping: validation BCE on the 512-row holdout, patience 3 epochs, best weights restored
+    standardise: mean and standard deviation of the candidate's own training rows (sd 0 -> 1)
+    device: cuda
+  levels: [a, e]
+  policies: "all batch policies (arf_adwin left out: it does not use the base learner)"
+
+f8:
+  tolerance: {relative: 0.01}          # an equality holds if |a - b| <= 0.01 * max(|a|, |b|) (+1e-6)
+  setting: primary, registered controllable set (level a), all five datasets
+
+f9:
+  damage_margin: 0.10
+  stall_margin: 0.010
+  alpha: 0.05
+  test: paired TOST, two one-sided t-tests on per-seed values (df = seeds - 1)
+  upper_bound: percentile bootstrap 95% CI over seeds (10,000 resamples)
+
+stats:
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261210
+  wilcoxon: scipy.stats.wilcoxon, two-sided, zero_method wilcox
+  holm: within each analysis (F0, F1, F2, F3, F4 separately)

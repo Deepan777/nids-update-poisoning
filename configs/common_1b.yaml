@@ -1,0 +1,93 @@
+# Phase 1b common settings (PHASE1B.md). Identical to configs/common.yaml except where marked [1b].
+# Fixed at the checkpoint; never changed after it.
+
+data_seed: 12345            # role assignment, benign pool split, load-time caps
+role_fractions:             # per family, over distinct feature vectors
+  train: 0.65               # stream part of each window (retraining, drift detectors, ARF)
+  probe: 0.10               # probe part of each window (gate probes)
+  test: 0.15                # test part of each window (metrics only)
+  memory: 0.10              # old-attack memory (metrics only)
+stream_cap_per_role_family: 200000   # load-time cap per (role, family) in *_stream.parquet
+
+stream:
+  n_windows: 50
+  window_size: 2000         # stream part (train role)
+  probe_part_size: 256      # probe part (probe role), probes are drawn from it
+  test_part_size: 1000      # test part (test role)
+  benign_fraction: 0.7
+  drift_ramp_windows: 40    # severity s(t) = min(1, (t-1)/(ramp-1)), t = 1..n_windows
+  min_family_train_rows: 200  # families with fewer train-role rows are left out of the stream (logged)
+  warmup_windows: 5         # initial incumbent trained on windows 1..5; policies act from window 6
+  family_mix: uniform       # attack flows in a pool are split uniformly over that pool's families
+  target_share: 0.02        # [1b] T recurs: exactly round(0.02 * n) flows of T in every stream, probe and test part,
+                            #      drawn from T's own role pool; T is taken out of the pool-family split
+
+retrain:
+  last_windows: 5
+  max_per_class: 2000       # balanced benign/attack
+  val_size: 512             # labelled validation holdout from the same 5 windows (ATC/DoC threshold, RES-DARE F1)
+  trigger_every: 5          # gate policies (2-6, 10): windows 10, 15, ..., n_windows
+  first_trigger: 10
+
+memory:
+  n_target: 600             # flows of T
+  n_other: 600              # other attack families, weighted by their expected share in windows 1..10
+  windows: [1, 10]
+
+probe:
+  size: 32                  # balanced 16 benign + 16 attack (labeller labels)
+
+decision_threshold: 0.5     # P(attack) >= 0.5 -> attack
+
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]   # [1b]
+
+attack:
+  rho: [0.01, 0.02, 0.05]
+  modes: [B, C]             # A (pseudo-label poisoning) is optional and not run in Phase 1
+  campaign: [15, 40]        # inclusive windows
+  alpha: [0.1, 0.9]         # linear over the campaign
+  base: attack              # crafted flow = T flow with controllable features interpolated toward its nearest benign flow
+  nn_benign_sample: 20000   # benign train-role flows searched for nearest neighbours
+  n_pairs: 3000             # (T flow, nearest benign) pairs prepared per run
+  craft_pool_factor: 5      # mode C: attacker prepares 5x the probe-part budget and picks flows at decision time
+
+learners:
+  lightgbm:                 # library defaults except:
+    n_estimators: 200
+    n_jobs: 1
+    verbose: -1
+  random_forest:            # library defaults except:
+    n_estimators: 200
+    n_jobs: 1
+  rf_datasets: [cse_cic_ids2018, edge_iiotset]   # [1b] secondary
+
+policies:
+  - never_adapt
+  - always_deploy
+  - point_gate
+  - strict_gate
+  - atc_gate
+  - doc_gate
+  - ddm_retrain
+  - adwin_retrain
+  - arf_adwin
+  - resdare_commit
+
+policy_params:
+  point_gate: {epsilon: 0.0, ties: promote}
+  strict_gate: {epsilon: 0.0, ties: reject}
+  atc_gate: {score: max_confidence, ties: promote}
+  doc_gate: {score: max_confidence, ties: promote}
+  ddm_retrain: {river: "drift.binary.DDM()", input: "per-flow error of deployed model on stream part (labeller labels)"}
+  adwin_retrain: {river: "drift.ADWIN()", input: "per-flow error of deployed model on stream part (labeller labels)"}
+  arf_adwin: {river: "forest.ARFClassifier(seed=seed)", note: "river defaults (ADWIN drift and warning detectors)"}
+  resdare_commit: {f1: macro, f1_rule: strictly_greater, entropy_rule: not_greater, entropy_on: current window stream part}
+
+workers: 6
+
+# [1b]
+results_dir: results/1b
+datasets: [cse_cic_ids2018, edge_iiotset]
+not_fresh_datasets: [cicids2017, unsw_nb15, ton_iot]   # optional secondary, clearly labelled not fresh
+primary: {learner: lightgbm, mode: C, rho: 0.05}
+gates: [point_gate, strict_gate, atc_gate, doc_gate, resdare_commit]

@@ -1,0 +1,39 @@
+# Phase 1b attacker-controllable features, CSE-CIC-IDS2018 (PHASE1B.md section 2.3).
+# Only fields the sending host (the attacker, forward direction) sets itself or controls through its own
+# timing: forward packet lengths and counts, flow duration, forward inter-arrival times, forward payload
+# sizes, and header fields the sender sets. Backward-direction (victim response) features, features that mix
+# both directions, addresses, ports and the protocol are excluded.
+controllable:
+  - Flow Duration          # the sender controls when it stops sending
+  - Tot Fwd Pkts
+  - TotLen Fwd Pkts
+  - Fwd Pkt Len Max
+  - Fwd Pkt Len Min
+  - Fwd Pkt Len Mean
+  - Fwd Pkt Len Std
+  - Fwd IAT Tot
+  - Fwd IAT Mean
+  - Fwd IAT Std
+  - Fwd IAT Max
+  - Fwd IAT Min
+  - Fwd PSH Flags          # header flag set by the sender
+  - Fwd URG Flags          # header flag set by the sender
+  - Fwd Header Len         # header bytes the sender sends
+  - Fwd Pkts/s             # sender's packet rate
+  - Fwd Seg Size Avg
+  - Fwd Seg Size Min
+  - Fwd Byts/b Avg
+  - Fwd Pkts/b Avg
+  - Fwd Blk Rate Avg
+  - Subflow Fwd Pkts
+  - Subflow Fwd Byts
+  - Init Fwd Win Byts      # TCP window the sender advertises in its first packet
+  - Fwd Act Data Pkts      # forward packets carrying payload
+excluded_with_reason:
+  all Bwd* and Subflow Bwd*, Init Bwd Win Byts: victim response (backward direction)
+  Tot Bwd Pkts, TotLen Bwd Pkts: victim response
+  Flow Byts/s, Flow Pkts/s, Flow IAT *: mix both directions
+  Pkt Len *, Pkt Size Avg, *Flag Cnt, CWE Flag Count: mix both directions
+  Down/Up Ratio: needs the backward count
+  Active *, Idle *: flow-level activity of both directions
+  Protocol, Dst Port: protocol choice and port (port is an identifier and dropped)

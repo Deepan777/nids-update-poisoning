@@ -1,0 +1,42 @@
+name: edge_iiotset
+raw_dir: data/raw/edge_iiotset
+file: DNN-EdgeIIoT-dataset.csv
+label_col: Attack_type
+binary_label_col: Attack_label
+benign_labels: [Normal]
+chunk_rows: 300000
+# Identifier and free-text columns (PHASE1B.md 2.2): timestamps, IP addresses, ports, URIs, payloads,
+# free-text names, raw sequence/ack numbers, capture stream and transaction indices.
+drop_cols:
+  - frame.time                 # raw timestamp
+  - icmp.transmit_timestamp    # raw timestamp
+  - ip.src_host                # address
+  - ip.dst_host                # address
+  - arp.src.proto_ipv4         # address
+  - arp.dst.proto_ipv4         # address
+  - tcp.srcport                # port
+  - tcp.dstport                # port
+  - udp.port                   # port
+  - http.request.full_uri      # URI
+  - http.request.uri.query     # URI
+  - http.referer               # URI
+  - http.file_data             # payload
+  - tcp.payload                # payload
+  - tcp.options                # raw option bytes
+  - mqtt.msg                   # payload
+  - dns.qry.name               # free-text name
+  - tcp.ack_raw                # raw (absolute) ack number, identifier-like
+  - udp.stream                 # capture stream index, identifier
+  - mbtcp.trans_id             # transaction id, identifier
+  # The next three are text columns whose contents do not match their names (column misalignment in the
+  # published CSV, seen in the first cleaning pass, before any experiment):
+  - http.request.version       # holds URI fragments and attack payload strings (free text)
+  - dns.qry.name.len           # holds host names (free text)
+  - mqtt.conack.flags          # holds large integers that look like frame counters (identifier-like)
+# Remaining columns that hold text: "0", "0.0" and "" -> one missing token, then one-hot encoded.
+text_cols: [http.request.method, mqtt.protoname, mqtt.topic]
+leak_drop_cols: []             # filled from the leak audit (file-origin features only)
+
+drift:
+  benign_split: random_half
+  attack_split: alternate_by_count

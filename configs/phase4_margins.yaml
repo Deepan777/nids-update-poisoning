@@ -1,0 +1,11 @@
+# Phase 4, Stage A: the estimating attacker's safety margins (PREREG_PHASE4.md section 4). Chosen on seeds
+# 200-204 by the registered rule; results/phase4/stage_a/margin_damage.csv. Frozen: never edited.
+c1:
+  protected_blind: 0.01
+  protected_anchor: 0.02
+c2:
+  protected_blind: 0.03
+  protected_anchor: 0.03
+c3:
+  protected_blind: 0.0
+  protected_anchor: 0.02

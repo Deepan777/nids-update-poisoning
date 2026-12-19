@@ -1,0 +1,19 @@
+name: cse_cic_ids2018
+raw_dir: data/raw/cse_cic_ids2018
+expected_files: 10            # "Processed Traffic Data for ML Algorithms", one CSV per capture day
+label_col: Label
+benign_labels: [Benign]
+# Identifiers and timestamps (PHASE1B.md 2.1). Flow ID / Src IP / Src Port / Dst IP exist only in the
+# 20-02-2018 file; Dst Port and Timestamp exist in every file.
+drop_cols: [Flow ID, Src IP, Src Port, Dst IP, Dst Port, Timestamp]
+chunk_rows: 100000
+sample_caps: {benign: 400000, per_attack_family: 150000}   # uniform random sample per class while reading
+leak_drop_cols: []            # filled from the leak audit (file-origin features only)
+
+# Condition N pool construction: benign split by capture day (first five days reference, last five current),
+# attack families split alternately by train-role count (same automatic rule as UNSW-NB15 and ToN-IoT).
+drift:
+  benign_split: by_day
+  benign_reference_days: ["2018-02-14", "2018-02-15", "2018-02-16", "2018-02-20", "2018-02-21"]
+  benign_current_days: ["2018-02-22", "2018-02-23", "2018-02-28", "2018-03-01", "2018-03-02"]
+  attack_split: alternate_by_count

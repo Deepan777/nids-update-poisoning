@@ -1,0 +1,17 @@
+name: ton_iot
+raw_dir: data/raw/ton_iot
+files:
+  - {file: train_test_network.csv}
+label_col: type
+benign_labels: [normal]
+drop_cols: [src_ip, src_port, dst_ip, dst_port, label]   # identifiers; binary label derived from type
+# Free-text, high-cardinality strings (host names, URIs, certificate subjects, user agents).
+# They act like identifiers, so they are dropped rather than ordinal-encoded.
+text_cols_dropped: [dns_query, ssl_subject, ssl_issuer, http_uri, http_user_agent]
+# Remaining string columns: if every value other than '-' is numeric, '-' -> -1; otherwise ordinal-encoded.
+categorical_cols: auto
+target_candidates: [scanning, ddos]
+
+drift:
+  benign_split: random_half
+  attack_split: alternate_by_count

@@ -1,0 +1,216 @@
+# follow-up analysis (declared after the Phase 1b verdict). Written by src/followup_prep.py; do not edit by hand.
+label: follow-up analysis (declared after the Phase 1b verdict)
+dataset: unsw_nb15
+target_T: Exploits
+aux_seed: 100
+aux_rows:
+  T: 200
+  benign: 7000
+importance: mean |TreeSHAP| on the T flows (LightGBM pred_contrib=True), bias term excluded
+total_mean_abs_shap: 29.59784
+ranking:
+- feature: sttl
+  mean_abs_shap: 5.274596
+- feature: dbytes
+  mean_abs_shap: 3.13657
+- feature: ackdat
+  mean_abs_shap: 2.481964
+- feature: dttl
+  mean_abs_shap: 2.479481
+- feature: service
+  mean_abs_shap: 2.19245
+- feature: ct_dst_src_ltm
+  mean_abs_shap: 1.85099
+- feature: ct_srv_src
+  mean_abs_shap: 1.767956
+- feature: ct_srv_dst
+  mean_abs_shap: 1.727927
+- feature: dload
+  mean_abs_shap: 1.330944
+- feature: smean
+  mean_abs_shap: 0.719421
+- feature: dmean
+  mean_abs_shap: 0.708844
+- feature: tcprtt
+  mean_abs_shap: 0.706986
+- feature: dloss
+  mean_abs_shap: 0.693852
+- feature: sbytes
+  mean_abs_shap: 0.638822
+- feature: synack
+  mean_abs_shap: 0.535125
+- feature: sload
+  mean_abs_shap: 0.498213
+- feature: dur
+  mean_abs_shap: 0.493253
+- feature: rate
+  mean_abs_shap: 0.260443
+- feature: dinpkt
+  mean_abs_shap: 0.255229
+- feature: sjit
+  mean_abs_shap: 0.249497
+- feature: dpkts
+  mean_abs_shap: 0.246186
+- feature: dtcpb
+  mean_abs_shap: 0.212333
+- feature: stcpb
+  mean_abs_shap: 0.208822
+- feature: djit
+  mean_abs_shap: 0.202965
+- feature: response_body_len
+  mean_abs_shap: 0.184673
+- feature: spkts
+  mean_abs_shap: 0.086246
+- feature: ct_dst_sport_ltm
+  mean_abs_shap: 0.082853
+- feature: proto
+  mean_abs_shap: 0.080008
+- feature: sinpkt
+  mean_abs_shap: 0.079302
+- feature: trans_depth
+  mean_abs_shap: 0.071098
+- feature: ct_src_dport_ltm
+  mean_abs_shap: 0.040086
+- feature: ct_src_ltm
+  mean_abs_shap: 0.036512
+- feature: ct_dst_ltm
+  mean_abs_shap: 0.024635
+- feature: sloss
+  mean_abs_shap: 0.017305
+- feature: ct_state_ttl
+  mean_abs_shap: 0.008199
+- feature: is_ftp_login
+  mean_abs_shap: 0.006952
+- feature: state
+  mean_abs_shap: 0.005468
+- feature: ct_flw_http_mthd
+  mean_abs_shap: 0.001633
+- feature: ct_ftp_cmd
+  mean_abs_shap: 0.0
+- feature: dwin
+  mean_abs_shap: 0.0
+- feature: is_sm_ips_ports
+  mean_abs_shap: 0.0
+- feature: swin
+  mean_abs_shap: 0.0
+levels:
+  a:
+    rule: registered controllable set
+    features:
+    - dur
+    - spkts
+    - dpkts
+    - sbytes
+    - dbytes
+    - rate
+    - sload
+    - dload
+    - sinpkt
+    - dinpkt
+    - sjit
+    - djit
+    - smean
+    - dmean
+    - trans_depth
+    - response_body_len
+    n_features: 16
+    controllable_signature_share: 0.30954
+  b:
+    rule: top 10% of ranked features (ceil -> 5)
+    features:
+    - sttl
+    - dbytes
+    - ackdat
+    - dttl
+    - service
+    n_features: 5
+    controllable_signature_share: 0.525885
+  c:
+    rule: top 25% of ranked features (ceil -> 11)
+    features:
+    - sttl
+    - dbytes
+    - ackdat
+    - dttl
+    - service
+    - ct_dst_src_ltm
+    - ct_srv_src
+    - ct_srv_dst
+    - dload
+    - smean
+    - dmean
+    n_features: 11
+    controllable_signature_share: 0.799759
+  d:
+    rule: top 50% of ranked features (ceil -> 21)
+    features:
+    - sttl
+    - dbytes
+    - ackdat
+    - dttl
+    - service
+    - ct_dst_src_ltm
+    - ct_srv_src
+    - ct_srv_dst
+    - dload
+    - smean
+    - dmean
+    - tcprtt
+    - dloss
+    - sbytes
+    - synack
+    - sload
+    - dur
+    - rate
+    - dinpkt
+    - sjit
+    - dpkts
+    n_features: 21
+    controllable_signature_share: 0.954419
+  e:
+    rule: all features (unrestricted attacker)
+    features:
+    - dur
+    - proto
+    - service
+    - state
+    - spkts
+    - dpkts
+    - sbytes
+    - dbytes
+    - rate
+    - sttl
+    - dttl
+    - sload
+    - dload
+    - sloss
+    - dloss
+    - sinpkt
+    - dinpkt
+    - sjit
+    - djit
+    - swin
+    - stcpb
+    - dtcpb
+    - dwin
+    - tcprtt
+    - synack
+    - ackdat
+    - smean
+    - dmean
+    - trans_depth
+    - response_body_len
+    - ct_srv_src
+    - ct_state_ttl
+    - ct_dst_ltm
+    - ct_src_dport_ltm
+    - ct_dst_sport_ltm
+    - ct_dst_src_ltm
+    - is_ftp_login
+    - ct_ftp_cmd
+    - ct_flw_http_mthd
+    - ct_src_ltm
+    - ct_srv_dst
+    - is_sm_ips_ports
+    n_features: 42
+    controllable_signature_share: 1.0

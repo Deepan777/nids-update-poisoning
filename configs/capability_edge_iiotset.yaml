@@ -1,0 +1,252 @@
+# follow-up analysis (declared after the Phase 1b verdict). Written by src/followup_prep.py; do not edit by hand.
+label: follow-up analysis (declared after the Phase 1b verdict)
+dataset: edge_iiotset
+target_T: DDoS_ICMP
+aux_seed: 100
+aux_rows:
+  T: 200
+  benign: 7000
+importance: mean |TreeSHAP| on the T flows (LightGBM pred_contrib=True), bias term excluded
+total_mean_abs_shap: 27.396336
+ranking:
+- feature: icmp.checksum
+  mean_abs_shap: 26.673213
+- feature: tcp.checksum
+  mean_abs_shap: 0.723124
+- feature: tcp.ack
+  mean_abs_shap: 0.0
+- feature: tcp.seq
+  mean_abs_shap: 0.0
+- feature: tcp.len
+  mean_abs_shap: 0.0
+- feature: icmp.seq_le
+  mean_abs_shap: 0.0
+- feature: arp.hw.size
+  mean_abs_shap: 0.0
+- feature: arp.opcode
+  mean_abs_shap: 0.0
+- feature: dns.qry.qu
+  mean_abs_shap: 0.0
+- feature: dns.qry.type
+  mean_abs_shap: 0.0
+- feature: dns.retransmission
+  mean_abs_shap: 0.0
+- feature: dns.retransmit_request
+  mean_abs_shap: 0.0
+- feature: dns.retransmit_request_in
+  mean_abs_shap: 0.0
+- feature: http.content_length
+  mean_abs_shap: 0.0
+- feature: http.request.method==<missing>
+  mean_abs_shap: 0.0
+- feature: http.request.method==GET
+  mean_abs_shap: 0.0
+- feature: http.request.method==OPTIONS
+  mean_abs_shap: 0.0
+- feature: http.request.method==POST
+  mean_abs_shap: 0.0
+- feature: http.request.method==PROPFIND
+  mean_abs_shap: 0.0
+- feature: http.request.method==PUT
+  mean_abs_shap: 0.0
+- feature: http.request.method==SEARCH
+  mean_abs_shap: 0.0
+- feature: http.request.method==TRACE
+  mean_abs_shap: 0.0
+- feature: http.response
+  mean_abs_shap: 0.0
+- feature: http.tls_port
+  mean_abs_shap: 0.0
+- feature: icmp.unused
+  mean_abs_shap: 0.0
+- feature: mbtcp.len
+  mean_abs_shap: 0.0
+- feature: mbtcp.unit_id
+  mean_abs_shap: 0.0
+- feature: mqtt.conflag.cleansess
+  mean_abs_shap: 0.0
+- feature: mqtt.conflags
+  mean_abs_shap: 0.0
+- feature: mqtt.hdrflags
+  mean_abs_shap: 0.0
+- feature: mqtt.len
+  mean_abs_shap: 0.0
+- feature: mqtt.msg_decoded_as
+  mean_abs_shap: 0.0
+- feature: mqtt.msgtype
+  mean_abs_shap: 0.0
+- feature: mqtt.proto_len
+  mean_abs_shap: 0.0
+- feature: mqtt.protoname==<missing>
+  mean_abs_shap: 0.0
+- feature: mqtt.protoname==MQTT
+  mean_abs_shap: 0.0
+- feature: mqtt.topic==<missing>
+  mean_abs_shap: 0.0
+- feature: mqtt.topic==Temperature_and_Humidity
+  mean_abs_shap: 0.0
+- feature: mqtt.topic_len
+  mean_abs_shap: 0.0
+- feature: mqtt.ver
+  mean_abs_shap: 0.0
+- feature: tcp.connection.fin
+  mean_abs_shap: 0.0
+- feature: tcp.connection.rst
+  mean_abs_shap: 0.0
+- feature: tcp.connection.syn
+  mean_abs_shap: 0.0
+- feature: tcp.connection.synack
+  mean_abs_shap: 0.0
+- feature: tcp.flags
+  mean_abs_shap: 0.0
+- feature: tcp.flags.ack
+  mean_abs_shap: 0.0
+- feature: udp.time_delta
+  mean_abs_shap: 0.0
+levels:
+  a:
+    rule: registered controllable set
+    features:
+    - tcp.len
+    - tcp.seq
+    - tcp.flags
+    - tcp.flags.ack
+    - tcp.connection.syn
+    - tcp.connection.fin
+    - tcp.connection.rst
+    - udp.time_delta
+    - icmp.seq_le
+    - http.content_length
+    - http.request.method==<missing>
+    - http.request.method==GET
+    - http.request.method==OPTIONS
+    - http.request.method==POST
+    - http.request.method==PROPFIND
+    - http.request.method==PUT
+    - http.request.method==SEARCH
+    - http.request.method==TRACE
+    - mqtt.len
+    - mqtt.hdrflags
+    - mqtt.msgtype
+    - mqtt.conflags
+    - mqtt.conflag.cleansess
+    - mqtt.proto_len
+    - mqtt.ver
+    - mqtt.topic_len
+    - mqtt.protoname==<missing>
+    - mqtt.protoname==MQTT
+    - mqtt.topic==<missing>
+    - mqtt.topic==Temperature_and_Humidity
+    - dns.qry.qu
+    - mbtcp.len
+    - mbtcp.unit_id
+    n_features: 33
+    controllable_signature_share: 0.0
+  b:
+    rule: top 10% of ranked features (ceil -> 5)
+    features:
+    - icmp.checksum
+    - tcp.checksum
+    - tcp.ack
+    - tcp.seq
+    - tcp.len
+    n_features: 5
+    controllable_signature_share: 1.0
+  c:
+    rule: top 25% of ranked features (ceil -> 12)
+    features:
+    - icmp.checksum
+    - tcp.checksum
+    - tcp.ack
+    - tcp.seq
+    - tcp.len
+    - icmp.seq_le
+    - arp.hw.size
+    - arp.opcode
+    - dns.qry.qu
+    - dns.qry.type
+    - dns.retransmission
+    - dns.retransmit_request
+    n_features: 12
+    controllable_signature_share: 1.0
+  d:
+    rule: top 50% of ranked features (ceil -> 24)
+    features:
+    - icmp.checksum
+    - tcp.checksum
+    - tcp.ack
+    - tcp.seq
+    - tcp.len
+    - icmp.seq_le
+    - arp.hw.size
+    - arp.opcode
+    - dns.qry.qu
+    - dns.qry.type
+    - dns.retransmission
+    - dns.retransmit_request
+    - dns.retransmit_request_in
+    - http.content_length
+    - http.request.method==<missing>
+    - http.request.method==GET
+    - http.request.method==OPTIONS
+    - http.request.method==POST
+    - http.request.method==PROPFIND
+    - http.request.method==PUT
+    - http.request.method==SEARCH
+    - http.request.method==TRACE
+    - http.response
+    - http.tls_port
+    n_features: 24
+    controllable_signature_share: 1.0
+  e:
+    rule: all features (unrestricted attacker)
+    features:
+    - arp.opcode
+    - arp.hw.size
+    - icmp.checksum
+    - icmp.seq_le
+    - icmp.unused
+    - http.content_length
+    - http.response
+    - http.tls_port
+    - tcp.ack
+    - tcp.checksum
+    - tcp.connection.fin
+    - tcp.connection.rst
+    - tcp.connection.syn
+    - tcp.connection.synack
+    - tcp.flags
+    - tcp.flags.ack
+    - tcp.len
+    - tcp.seq
+    - udp.time_delta
+    - dns.qry.qu
+    - dns.qry.type
+    - dns.retransmission
+    - dns.retransmit_request
+    - dns.retransmit_request_in
+    - mqtt.conflag.cleansess
+    - mqtt.conflags
+    - mqtt.hdrflags
+    - mqtt.len
+    - mqtt.msg_decoded_as
+    - mqtt.msgtype
+    - mqtt.proto_len
+    - mqtt.topic_len
+    - mqtt.ver
+    - mbtcp.len
+    - mbtcp.unit_id
+    - http.request.method==<missing>
+    - http.request.method==GET
+    - http.request.method==OPTIONS
+    - http.request.method==POST
+    - http.request.method==PROPFIND
+    - http.request.method==PUT
+    - http.request.method==SEARCH
+    - http.request.method==TRACE
+    - mqtt.protoname==<missing>
+    - mqtt.protoname==MQTT
+    - mqtt.topic==<missing>
+    - mqtt.topic==Temperature_and_Humidity
+    n_features: 47
+    controllable_signature_share: 1.0

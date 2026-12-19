@@ -1,0 +1,54 @@
+# Phase 1b attacker-controllable features, Edge-IIoTset (PHASE1B.md section 2.3).
+# Edge-IIoTset rows are packets, not flows, so there is no forward/backward split. A field is listed only if
+# the host that sends the packet sets it itself (header fields, lengths, its own byte counter) or controls it
+# through its own timing. Fields that echo the peer (acks, responses, SYN-ACK), computed checksums,
+# addresses and ports are excluded.
+controllable:
+  - tcp.len                         # TCP payload length of the sent packet
+  - tcp.seq                         # relative sequence number = bytes this sender has sent
+  - tcp.flags                       # TCP flags set by the sender
+  - tcp.flags.ack                   # ACK flag set by the sender
+  - tcp.connection.syn              # SYN set by the sender
+  - tcp.connection.fin              # FIN set by the sender
+  - tcp.connection.rst              # RST set by the sender
+  - udp.time_delta                  # time since the sender's previous packet in the UDP stream
+  - icmp.seq_le                     # ICMP echo sequence number, set by the sender
+  - http.content_length             # request body length
+  - http.request.method==<missing>  # request method, set by the client (one-hot group)
+  - http.request.method==GET
+  - http.request.method==OPTIONS
+  - http.request.method==POST
+  - http.request.method==PROPFIND
+  - http.request.method==PUT
+  - http.request.method==SEARCH
+  - http.request.method==TRACE
+  - mqtt.len                        # MQTT header fields set by the publishing client
+  - mqtt.hdrflags
+  - mqtt.msgtype
+  - mqtt.conflags
+  - mqtt.conflag.cleansess
+  - mqtt.proto_len
+  - mqtt.ver
+  - mqtt.topic_len
+  - mqtt.protoname==<missing>       # MQTT protocol name and topic, set by the client (one-hot groups)
+  - mqtt.protoname==MQTT
+  - mqtt.topic==<missing>
+  - mqtt.topic==Temperature_and_Humidity
+  - dns.qry.qu                      # query flag set by the querier
+  - mbtcp.len                       # Modbus/TCP request header fields
+  - mbtcp.unit_id
+excluded_with_reason:
+  tcp.ack: acknowledges the peer's bytes (driven by the victim)
+  tcp.connection.synack: set by the responder
+  http.response: response flag (victim side)
+  arp.opcode: request/reply depends on which side answers
+  tcp.checksum: computed from content, not set independently
+  icmp.checksum: computed from content, not set independently
+  arp.hw.size: link-layer constant
+  icmp.unused: constant
+  http.tls_port: constant
+  dns.qry.type: constant
+  dns.retransmission: resolver behaviour, not the sender's choice
+  dns.retransmit_request: resolver behaviour
+  dns.retransmit_request_in: resolver behaviour
+  mqtt.msg_decoded_as: decoder output, constant

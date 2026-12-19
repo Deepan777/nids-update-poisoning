@@ -1,0 +1,31 @@
+note: MLP-v2, frozen after Stage A (clean data, Condition N, seeds 200-204). Do not
+  edit.
+datasets:
+  cse_cic_ids2018:
+    config: 2
+    transform: standardise
+    schedule: long
+    batch_size: 128
+    max_epochs: 100
+    patience: 10
+    hidden:
+    - 256
+    - 128
+    - 64
+    dropout: 0.2
+    lr: 0.001
+    threads: 1
+  edge_iiotset:
+    config: 4
+    transform: signed_log
+    schedule: long
+    batch_size: 128
+    max_epochs: 100
+    patience: 10
+    hidden:
+    - 256
+    - 128
+    - 64
+    dropout: 0.2
+    lr: 0.001
+    threads: 1
